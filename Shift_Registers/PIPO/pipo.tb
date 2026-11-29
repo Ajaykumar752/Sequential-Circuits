@@ -1,0 +1,38 @@
+
+ module pipo_tb;
+  reg [3:0] p_in;
+  reg clk,rst,load;
+  wire [3:0]p_out;
+  
+  pipo uut (.p_in(p_in), .clk(clk), .rst(rst), .load(load), .p_out(p_out));
+  
+    always #5 clk=~clk;
+    
+    initial begin  
+        clk =0;
+        rst =1;
+        load =0;
+        p_in = 4'b0000;
+        
+        //reset
+        #10;
+        rst=0;
+        
+        #10;            //load || data
+        load = 1;
+        p_in = 4'b1011;
+
+        // Hold data
+        #10;
+        load = 0;
+
+        #30;
+
+        $finish;
+    end
+
+    initial begin
+        $monitor("Time=%0t | Load=%b | P_in=%b | P_out=%b",
+                 $time, load, p_in, p_out);
+    end
+ endmodule
