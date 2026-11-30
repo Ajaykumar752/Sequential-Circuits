@@ -1,0 +1,31 @@
+    module tbuniversal_shift_register;
+    reg clk,rst;
+    reg [1:0] sel;
+    reg [3:0] p_in;
+    reg sin_r, sin_l;
+    wire [3:0] q;
+
+    universal_shift_register uut (.clk(clk), .rst(rst), .sel(sel), .p_in(p_in),
+                             .sin_r(sin_r), .sin_l(sin_l), .q(q));
+
+    always #5 clk = ~clk;
+
+    initial begin
+        clk = 0; rst = 1; sel = 2'b00; p_in = 4'b0000; sin_r = 0; sin_l = 0;        //
+
+        #10 rst = 0; sel = 2'b11; p_in = 4'b1010;   // parallel load
+        #10 sel = 2'b00;                            // hold
+        #10 sel = 2'b01; sin_r = 1;                 // shift right 
+        #20 sel = 2'b10; sin_l = 0;                 // shift left 
+        #20 sel = 2'b11; p_in = 4'b0110;            // parallel load again
+        #10 sel = 2'b00;                            // hold
+        #10 $finish;
+    end
+
+    initial begin
+        $monitor("Time=%0t | sel=%b | p_in=%b | sin_r=%b | sin_l=%b | q=%b",
+                 $time, sel, p_in, sin_r, sin_l, q);
+    end
+
+endmodule
+
