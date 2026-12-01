@@ -1,0 +1,25 @@
+`timescale 1ns / 1ps
+
+module synchronous_down_counter_4bit_tb;
+
+    reg clk, rst;
+    wire [3:0] down_count;
+
+    synchronous_down_counter_4bit uut (.clk(clk),.rst(rst),.down_count(down_count));
+
+    // Clock generation
+    initial begin
+        clk = 0;
+        forever #5 clk = ~clk;
+    end
+
+    // Stimulus
+    initial begin
+        rst = 1;
+        #12;
+        rst = 0;
+        #170;
+        $stop;
+    end
+
+endmodule
