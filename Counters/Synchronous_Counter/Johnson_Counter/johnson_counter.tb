@@ -1,0 +1,24 @@
+`timescale 1ns / 1ps
+
+ module johnson_counter_tb;
+    reg clk,rst;
+    wire [3:0]q;
+    
+  johnson_counter uut (.clk(clk), .rst(rst), .q(q));
+    
+    always #5 clk=~clk;
+    
+    initial begin
+    
+    clk= 0; rst=1;
+    #10;
+    
+    rst=0;
+    #160;
+    $finish;
+  end
+  initial begin
+    $monitor("time=%0t | rst=%b | q=%b", $time, rst, q);
+    end
+
+endmodule
